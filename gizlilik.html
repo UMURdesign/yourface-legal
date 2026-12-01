@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourFace — Gizlilik Politikası</title>
+  <meta name="description" content="YourFace mobil uygulaması Gizlilik Politikası ve KVKK Aydınlatma Metni." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141421' stroke='%23FFD700' stroke-width='3.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFD700' font-family='Segoe UI, sans-serif' font-weight='900' font-size='30'%3EYF%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --surface: #141421;
+      --surface-2: #1c1c2e;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      --gold-border: rgba(255, 215, 0, 0.38);
+      --text: #f3f4f8;
+      --text-secondary: #cfd4e4;
+      --muted: #9a9fb3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1b1b30 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      padding: 28px 16px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Üst Menü / Navigasyon */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(20, 20, 33, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffd700 0%, #c89b00 100%);
+      color: #0b0b12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    /* Başlık Kartı */
+    .hero {
+      background: linear-gradient(180deg, rgba(28, 28, 46, 0.92) 0%, rgba(20, 20, 33, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: rgba(11, 11, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .meta-value a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* İçindekiler */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 16px;
+    }
+
+    .toc-list a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--gold);
+    }
+
+    /* Ana İçerik Bölümleri */
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    section + section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 10px 0 12px 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    .callout {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      color: #fff3c4;
+    }
+
+    .callout strong {
+      color: var(--gold);
+    }
+
+    /* Alt Bilgi */
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 54px;
+      }
+      .hero, .content-card {
+        padding: 22px 18px;
+      }
+      .top-nav {
+        padding: 12px 14px;
+      }
+      .nav-links {
+        width: 100%;
+      }
+      .nav-link {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .top-nav, .toc {
+        display: none;
+      }
+      .hero, .content-card, .meta-item, .callout {
+        background: #ffffff;
+        border-color: #cccccc;
+        color: #111111;
+        box-shadow: none;
+      }
+      h1, h2, strong, p, li, .meta-value {
+        color: #111111;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav" aria-label="Yasal Sayfalar">
+      <a href="gizlilik.html" class="brand">
+        <span class="brand-icon">YF</span>
+        <span>YourFace</span>
+      </a>
+      <div class="nav-links">
+        <a href="gizlilik.html" class="nav-link active">Gizlilik Politikası</a>
+        <a href="kosullar.html" class="nav-link">Kullanım Koşulları</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Yasal Bilgilendirme &amp; KVKK</span>
+      <h1>Gizlilik Politikası</h1>
+      <p class="lead">
+        Bu Gizlilik Politikası, <strong>YourFace</strong> mobil uygulamasını ("Uygulama") kullandığınızda kişisel verilerinizin nasıl toplandığını, işlendiğini, saklandığını ve korunduğunu 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve uluslararası veri koruma standartları çerçevesinde açıklar.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Son Güncelleme</span>
+          <span class="meta-value">01.12.2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Veri Sorumlusu</span>
+          <span class="meta-value">Umur Şahin</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">İletişim E-postası</span>
+          <span class="meta-value"><a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a></span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="toc" aria-label="İçindekiler">
+      <div class="toc-title">Hızlı Erişim</div>
+      <ul class="toc-list">
+        <li><a href="#toplanan-veriler">1. Toplanan Veriler ve İzinler</a></li>
+        <li><a href="#herkese-acik">2. Herkese Açık Gösterilen Bilgiler</a></li>
+        <li><a href="#isleme-amaclari">3. Verilerin İşlenme Amaçları</a></li>
+        <li><a href="#ucuncu-taraf">4. Üçüncü Taraf Hizmet Sağlayıcılar</a></li>
+        <li><a href="#cocuklar">5. Çocukların Gizliliği (18+)</a></li>
+        <li><a href="#saklama-silme">6. Veri Saklama ve Hesap Silme</a></li>
+        <li><a href="#kvkk-haklari">7. KVKK Kapsamındaki Haklarınız</a></li>
+        <li><a href="#degisiklikler">8. Politika Değişiklikleri ve İletişim</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-card">
+      <section id="toplanan-veriler">
+        <h2><span class="sec-num">1</span> Toplanan Veriler ve Uygulama İzinleri</h2>
+        <p>YourFace hizmetlerini sunabilmek amacıyla aşağıdaki veri kategorileri toplanabilir ve işlenebilir:</p>
+        <ul>
+          <li><strong>Hesap ve Kimlik Bilgileri:</strong> E-posta, Google Sign-In veya Apple Sign-In ile kayıt/giriş sırasında paylaştığınız ad, soyad, e-posta adresi, benzersiz kullanıcı kimliği (UID) ve isteğe bağlı olarak profilinize eklediğiniz Instagram kullanıcı adı.</li>
+          <li><strong>Kullanıcı Tarafından Oluşturulan İçerikler (UGC):</strong> Ülke, il veya ilçe sahnelerine çıkmak (ülkenin yüzü, ilin yüzü veya ilçenin yüzü olmak) amacıyla yüklediğiniz fotoğraflar ve en fazla 40 karakterlik isteğe bağlı slogan metinleri.</li>
+          <li><strong>Konum Tercihi Verileri:</strong> Ülke, şehir ve ilçe sahnelerinde yer alabilmeniz veya ilgili bölgedeki sıralamaları görüntüleyebilmeniz için uygulama içinden manuel veya otomatik olarak seçtiğiniz konum bilgileri.</li>
+          <li><strong>Kamera ve Galeri Erişimi:</strong> Yalnızca sahneye fotoğraf yüklemek istediğiniz anda fotoğraf çekebilmeniz için <strong>Kamera</strong> izni, cihazınızdan mevcut bir fotoğrafı seçebilmeniz için <strong>Fotoğraflar/Galeri</strong> izni istenir. Uygulama, siz aktif olarak fotoğraf seçmediğiniz sürece kameranıza veya galerinizdeki diğer dosyalara erişmez.</li>
+          <li><strong>Uygulama İçi Etkileşim ve İşlem Geçmişi:</strong> Jeton bakiyeniz, jeton harcama geçmişiniz, günlük ücretsiz ilçe haklarınız, sıra durumunuz, gönderdiğiniz alkışlar, "Günün Sorusu" yanıtlarınız ve sıralama tablosu istatistikleriniz.</li>
+          <li><strong>Uygulama İçi Satın Alma Bilgileri:</strong> Jeton satın alımları doğrudan Apple App Store veya Google Play ödeme altyapıları üzerinden gerçekleştirilir. Kredi kartı veya banka bilgileriniz YourFace tarafından <strong>toplanmaz ve saklanmaz</strong>; yalnızca satın alma işleminin doğrulama makbuzu ve paket bilgisi işlenir.</li>
+          <li><strong>Teknik ve Bildirim Verileri:</strong> Uygulama güvenliği, hata tespiti ve isteğe bağlı anlık bildirimler (sahnenin el değiştirmesi veya ilçe sırasının size gelmesi gibi) için cihaz türü, işletim sistemi sürümü ve bildirim belirteci (FCM token).</li>
+        </ul>
+      </section>
+
+      <section id="herkese-acik">
+        <h2><span class="sec-num">2</span> Herkese Açık Olarak Gösterilen Bilgiler</h2>
+        <p>YourFace, kullanıcıların kendilerini bölgesel sahnelerde sergiledikleri sosyal ve rekabetçi bir platformdur. Bir ilçe, il veya ülke sahnesine çıktığınızda (ilçenin yüzü, ilin yüzü veya ülkenin yüzü olduğunuzda) aşağıdaki bilgileriniz <strong>uygulamanın tüm kullanıcıları tarafından herkese açık olarak görüntülenir</strong>:</p>
+        <ul>
+          <li>Yüklediğiniz fotoğraf,</li>
+          <li>Adınız ve soyadınız (veya profilde belirttiğiniz görünen ad),</li>
+          <li>Eklediğiniz slogan metni,</li>
+          <li>İlgili sahne için harcadığınız jeton miktarı,</li>
+          <li>Profilinize eklediyseniz Instagram kullanıcı adınız ve profil bağlantısı,</li>
+          <li>Sahne koruma süreniz veya ilçe sahnesindeki aktif süreniz ve kalan zaman sayacınız,</li>
+          <li>Günlük, haftalık, aylık ve yıllık <strong>Sıralama Tablosu</strong> geçmişinde yer alan adınız, fotoğrafınız ve harcadığınız toplam jeton bilgisi.</li>
+        </ul>
+        <div class="callout">
+          <strong>Önemli Bilgilendirme:</strong> Uygulamayı kullanarak ve herhangi bir sahneye fotoğraf/slogan yükleyerek yukarıdaki bilgilerin diğer kullanıcılara açık şekilde yayınlanmasına açıkça rıza göstermiş olursunuz.
+        </div>
+      </section>
+
+      <section id="isleme-amaclari">
+        <h2><span class="sec-num">3</span> Verilerin İşlenme Amaçları</h2>
+        <p>Toplanan kişisel veriler aşağıdaki amaçlarla sınırlı ve ölçülü olarak işlenir:</p>
+        <ul>
+          <li>Üyelik oluşturma, kimlik doğrulama ve kullanıcı hesabının yönetimi,</li>
+          <li>Ülke, il ve ilçe sahneleri ile ilçe sıra sisteminin kesintisiz işletilmesi,</li>
+          <li>Jeton bakiyelerinin, satın alımların ve ücretsiz ödül mekanizmalarının (hoş geldin bonusu, alkış ödülü, günün sorusu) doğru hesaplanması,</li>
+          <li>Uygunsuz görsel ve metinlerin (müstehcenlik, nefret söylemi, küfür, şiddet vb.) otomatik yapay zeka filtreleri ve manuel inceleme ile engellenmesi,</li>
+          <li>Çoklu sahte hesap (multi-account), hile ve kötüye kullanım girişimlerinin önlenmesi,</li>
+          <li>Yasal yükümlülüklerin yerine getirilmesi ve destek taleplerinin yanıtlanması.</li>
+        </ul>
+      </section>
+
+      <section id="ucuncu-taraf">
+        <h2><span class="sec-num">4</span> Üçüncü Taraf Hizmet Sağlayıcılar</h2>
+        <p>Hizmetin teknik olarak sunulabilmesi için verileriniz yalnızca gerekli olduğu ölçüde aşağıdaki güvenilir altyapı sağlayıcıları ile paylaşılabilir:</p>
+        <ul>
+          <li><strong>Google Firebase (Authentication, Firestore, Cloud Functions, Cloud Messaging, Storage):</strong> Kimlik doğrulama, veritabanı barındırma, sunucu fonksiyonları ve anlık bildirim altyapısı.</li>
+          <li><strong>Apple App Store, Google Play ve RevenueCat:</strong> Uygulama içi jeton satın alımlarının doğrulanması ve yönetimi.</li>
+          <li><strong>Otomatik İçerik Moderasyon Servisleri (OpenAI Moderation / Google Cloud Vision SafeSearch vb.):</strong> Yüklenen fotoğraf ve sloganların topluluk kurallarına uygunluğunun otomatik olarak taranması.</li>
+        </ul>
+        <p>Kişisel verileriniz hiçbir koşulda üçüncü taraf reklam ağlarına veya veri simsarlarına satılmaz.</p>
+      </section>
+
+      <section id="cocuklar">
+        <h2><span class="sec-num">5</span> Çocukların Gizliliği (18+)</h2>
+       <p>YourFace, gerçek para ile uygulama içi satın alma ve herkese açık fotoğraf/sosyal medya profili paylaşımı içerdiğinden <strong>18 yaşından küçük bireylere yönelik değildir</strong>. 18 yaşın altındaki bir kişinin uygulamaya kayıt olduğunun veya kişisel verilerinin sistemlerimize kaydedildiğinin tespit edilmesi hâlinde, ilgili hesap ve tüm içerikler derhal silinir.</p>
+      </section>
+
+      <section id="saklama-silme">
+        <h2><span class="sec-num">6</span> Veri Saklama Süresi ve Hesap Silme</h2>
+        <p>Kişisel verileriniz hesabınız aktif olduğu sürece saklanır. Dilediğiniz zaman:</p>
+        <ul>
+          <li>Uygulama içindeki <strong>Profil &gt; Hesabımı Kalıcı Olarak Sil</strong> menüsünü kullanarak, veya</li>
+          <li><a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a> adresine kayıtlı e-posta adresinizden silme talebi göndererek</li>
+        </ul>
+        <p>hesabınızın ve ilişkili tüm kişisel verilerinizin (profil bilgileri, fotoğraflar, sloganlar) kalıcı olarak silinmesini talep edebilirsiniz. Talepler en geç 30 gün içinde sonuçlandırılır. Yasal saklama zorunluluğu bulunan finansal işlem kayıtları yalnızca ilgili mevzuatın gerektirdiği süre boyunca muhafaza edilir.</p>
+      </section>
+
+      <section id="kvkk-haklari">
+        <h2><span class="sec-num">7</span> KVKK Kapsamındaki Haklarınız</h2>
+        <p>6698 sayılı KVKK’nın 11. maddesi uyarınca veri sorumlusuna başvurarak aşağıdaki haklara sahipsiniz:</p>
+        <ul>
+          <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
+          <li>Verilerin işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+          <li>Yurt içinde veya yurt dışında verilerin aktarıldığı üçüncü kişileri bilme,</li>
+          <li>Eksik veya yanlış işlenmiş verilerin düzeltilmesini isteme,</li>
+          <li>KVKK’da öngörülen şartlar çerçevesinde verilerin silinmesini veya yok edilmesini talep etme,</li>
+          <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme.</li>
+        </ul>
+      </section>
+
+      <section id="degisiklikler">
+        <h2><span class="sec-num">8</span> Politika Değişiklikleri ve İletişim</h2>
+        <p>Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncellenmiş metin bu sayfada yayınlandığı tarihte yürürlüğe girer ve "Son Güncelleme" tarihi revize edilir.</p>
+        <p>Gizlilik politikamız veya kişisel verilerinizle ilgili her türlü soru ve talebiniz için bize <a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a> adresinden ulaşabilirsiniz.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="gizlilik.html">Gizlilik Politikası</a>
+        <a href="kosullar.html">Kullanım Koşulları</a>
+        <a href="mailto:yourfacemobile@gmail.com">İletişim</a>
+      </div>
+      <p>&copy; 2026 YourFace — Umur Şahin. Tüm hakları saklıdır.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourFace — Kullanım Koşulları ve Topluluk Kuralları</title>
+  <meta name="description" content="YourFace mobil uygulaması Kullanım Koşulları, Jeton/İade Politikası ve Topluluk Kuralları." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141421' stroke='%23FFD700' stroke-width='3.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFD700' font-family='Segoe UI, sans-serif' font-weight='900' font-size='30'%3EYF%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --surface: #141421;
+      --surface-2: #1c1c2e;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      --gold-border: rgba(255, 215, 0, 0.38);
+      --text: #f3f4f8;
+      --text-secondary: #cfd4e4;
+      --muted: #9a9fb3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1b1b30 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      padding: 28px 16px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Üst Menü / Navigasyon */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(20, 20, 33, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffd700 0%, #c89b00 100%);
+      color: #0b0b12;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(255, 215, 0, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    /* Başlık Kartı */
+    .hero {
+      background: linear-gradient(180deg, rgba(28, 28, 46, 0.92) 0%, rgba(20, 20, 33, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      background: rgba(11, 11, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .meta-value a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* İçindekiler */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 16px;
+    }
+
+    .toc-list a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--gold);
+    }
+
+    /* Ana İçerik Bölümleri */
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    section + section {
+      margin-top: 30px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 10px 0 12px 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--gold);
+    }
+
+    .callout {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      color: #fff3c4;
+    }
+
+    .callout strong {
+      color: var(--gold);
+    }
+
+    /* Alt Bilgi */
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 54px;
+      }
+      .hero, .content-card {
+        padding: 22px 18px;
+      }
+      .top-nav {
+        padding: 12px 14px;
+      }
+      .nav-links {
+        width: 100%;
+      }
+      .nav-link {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .top-nav, .toc {
+        display: none;
+      }
+      .hero, .content-card, .meta-item, .callout {
+        background: #ffffff;
+        border-color: #cccccc;
+        color: #111111;
+        box-shadow: none;
+      }
+      h1, h2, strong, p, li, .meta-value {
+        color: #111111;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav" aria-label="Yasal Sayfalar">
+      <a href="kosullar.html" class="brand">
+        <span class="brand-icon">YF</span>
+        <span>YourFace</span>
+      </a>
+      <div class="nav-links">
+        <a href="gizlilik.html" class="nav-link">Gizlilik Politikası</a>
+        <a href="kosullar.html" class="nav-link active">Kullanım Koşulları</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Kullanıcı Sözleşmesi</span>
+      <h1>Kullanım Koşulları ve Topluluk Kuralları</h1>
+      <p class="lead">
+        <strong>YourFace</strong> mobil uygulamasını ("Uygulama") indirerek, hesap oluşturarak veya kullanarak aşağıda yer alan Kullanım Koşullarını ve Topluluk Kurallarını okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan etmiş sayılırsınız.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Son Güncelleme</span>
+          <span class="meta-value">01.12.2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Hizmet Sağlayıcı</span>
+          <span class="meta-value">Umur Şahin</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">İletişim E-postası</span>
+          <span class="meta-value"><a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a></span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="toc" aria-label="İçindekiler">
+      <div class="toc-title">Hızlı Erişim</div>
+      <ul class="toc-list">
+        <li><a href="#hizmet-tanimi">1. Hizmetin Tanımı ve Mekanikler</a></li>
+        <li><a href="#uyelik">2. Üyelik Şartları ve Güvenlik</a></li>
+        <li><a href="#jeton-iade">3. Sanal Jetonlar ve İade Politikası</a></li>
+        <li><a href="#topluluk">4. Topluluk Kuralları (Sıfır Tolerans)</a></li>
+        <li><a href="#moderasyon">5. Moderasyon, Şikayet ve Yaptırımlar</a></li>
+        <li><a href="#fikri-mulkiyet">6. Fikri Mülkiyet ve İçerik Lisansı</a></li>
+        <li><a href="#sorumluluk">7. Sorumluluk ve Mağaza Beyanı</a></li>
+        <li><a href="#hukuk">8. Değişiklikler ve Uygulanacak Hukuk</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-card">
+      <section id="hizmet-tanimi">
+        <h2><span class="sec-num">1</span> Hizmetin Tanımı ve Uygulama Mekanikleri</h2>
+        <p>YourFace; kullanıcıların seçtikleri <strong>Ülke (Türkiye), İl veya İlçe</strong> sahnelerinde (örneğin Türkiye Sahnesi, İzmir Sahnesi veya İlçe sahneleri) ülkenin yüzü, ilin yüzü veya ilçenin yüzü olarak kendi fotoğraflarını, isimlerini, en fazla 40 karakterlik isteğe bağlı sloganlarını ve isteğe bağlı Instagram adreslerini sergileyebildikleri eğlence ve etkileşim amaçlı bir sosyal platformdur.</p>
+        <ul>
+          <li><strong>Ülke ve İl Sahneleri:</strong> Kullanıcılar jeton harcayarak sahneye çıkabilir ve Türkiye'nin yüzü veya seçtikleri ilin yüzü olabilirler. Sahneye çıkan kullanıcı için <strong>Türkiye Sahnesinde 30 dakika</strong>, <strong>İl sahnelerinde ise 10 dakika</strong> boyunca <strong>Sahne Koruması</strong> uygulanır; bu süre boyunca başka bir kullanıcı sahneyi devralamaz. Koruma süresi dolduğunda mevcut tutardan daha yüksek miktarda jeton harcayan bir başka kullanıcı sahneyi anında devralabilir.</li>
+          <li><strong>Periyodik Sıfırlamalar:</strong> Adil, canlı ve dinamik bir deneyim sunmak amacıyla <strong>İl sahneleri günlük olarak</strong>, <strong>Türkiye (Ülke) sahnesi ise haftalık olarak sıfırlanır</strong>. Sıfırlama zamanı geldiğinde sahnedeki mevcut yüzün (ilin yüzü veya ülkenin yüzü) görünürlüğü sona erer ve yeni dönem başlar.</li>
+          <li><strong>İlçe Sıra Sistemi:</strong> İlçe sahneleri ücretsizdir. Her kullanıcı günde en fazla <strong>3 kez</strong>, her biri <strong>5 dakika</strong> süreyle ücretsiz olarak ilçe sahnesine çıkıp ilçenin yüzü olabilir. Sahnedeki kullanıcı, her sahne hakkı için <strong>en fazla 1 kez</strong> olmak üzere <strong>2 jeton</strong> karşılığında süresini <strong>5 dakika</strong> uzatabilir. Sıra beklemek istemeyen diğer kullanıcılar ise <strong>1 jeton</strong> karşılığında sıranın en önüne geçebilir ve sahnedeki kişinin süresi dolduğunda ilçenin yeni yüzü olurlar. Jetonla öne geçen kullanıcılar kendi aralarında onay sırasına göre sahneye alınır.</li>
+          <li><strong>Sıralama Tablosu:</strong> Sahneye çıkan kullanıcıların harcadığı jetonlar günlük, haftalık, aylık ve yıllık sıralamalarda herkese açık şekilde listelenir.</li>
+          <li><strong>Ücretsiz Etkileşim Ödülleri:</strong> Sahnelerdeki kullanıcılara (ülkenin yüzü, ilin yüzü veya ilçenin yüzü) gönderilen her <strong>10 alkış</strong> karşılığında <strong>+1 ücretsiz jeton</strong> ve ana sayfadaki <strong>"Günün Sorusu"</strong> ("Bugün Türkiye'nin yüzü değişir mi? EVET/HAYIR") etkinliğinde gün sonunda doğru tahminde bulunanlara <strong>+1 ücretsiz jeton</strong> hediye edilir. Bu özellikler tamamen ücretsiz etkileşim ödülleridir; katılım için hiçbir ücret veya jeton riske edilmez.</li>
+        </ul>
+      </section>
+
+      <section id="uyelik">
+        <h2><span class="sec-num">2</span> Üyelik Şartları ve Hesap Güvenliği</h2>
+        <ul>
+          <li>Uygulamayı kullanabilmek için en az <strong>18 yaşında</strong> olmanız gerekir.</li>
+          <li>Hoş geldin bonusu, günlük ücretsiz ilçe hakları, alkış ödülleri veya günün sorusu ödüllerini suistimal etmek amacıyla <strong>birden fazla sahte hesap (multi-account)</strong> açmak kesinlikle yasaktır. Tespit edilen hesaplar uyarı yapılmaksızın askıya alınır veya kalıcı olarak silinir.</li>
+          <li>Profilinize yalnızca size ait olan Instagram kullanıcı adını ekleyebilirsiniz. Başka kişi, kurum veya markaların kimliğine bürünmek yasaktır. Bu tür bir ihlalin tespit edilmesi hâlinde ilgili içerik derhal kaldırılır; hesap uyarı yapılmaksızın askıya alınır veya kalıcı olarak engellenir. Bu durumda harcanan jetonlar ve hesapta kalan kullanılmamış jeton bakiyesi iade edilmez.</li>
+          <li>Hesap giriş bilgilerinizin güvenliğinden ve hesabınız üzerinden gerçekleştirilen tüm işlemlerden yalnızca siz sorumlusunuz.</li>
+        </ul>
+      </section>
+
+      <section id="jeton-iade">
+        <h2><span class="sec-num">3</span> Sanal Jetonlar, Satın Alımlar ve İade Politikası</h2>
+        <ul>
+          <li><strong>Gerçek Para Değeri Yoktur:</strong> Uygulama içinde satın alınan veya ücretsiz kazanılan "Jetonlar" yalnızca YourFace içinde kullanılabilen sınırlı, devredilemez dijital kullanım lisanslarıdır. Jetonların gerçek dünyada hiçbir parasal değeri yoktur; nakde çevrilemez, başka kullanıcılara aktarılamaz veya takas edilemez.</li>
+          <li><strong>Kumar veya Bahis Değildir:</strong> YourFace bir kumar, şans oyunu veya bahis platformu değildir. Uygulama içi hiçbir aktivite gerçek para veya parasal değer taşıyan bir ödül kazandırmaz.</li>
+          <li><strong>Anında Tüketilen Dijital Hizmet:</strong> Sahneye çıkmak, süreyi uzatmak veya sırada öne geçmek için harcanan jetonlar işlem onaylandığı anda tüketilmiş sayılır. Sahnenizin koruma süresi dolduktan hemen sonra başka bir kullanıcı tarafından daha yüksek jetonla alınması veya günlük/haftalık sıfırlama zamanının gelmesi durumunda <strong>harcadığınız jetonlar iade edilmez</strong>.</li>
+          <li><strong>Ödeme ve Mağaza İadeleri:</strong> Tüm jeton satın alımları Apple App Store veya Google Play üzerinden faturalandırılır. Satın alma sonrası iade talepleri tamamen ilgili uygulama mağazasının (Apple veya Google) iade politikalarına tabidir.</li>
+          <li><strong>Ekonomi Güncellemeleri:</strong> YourFace; jeton paket fiyatlarını, sahne başlangıç bedellerini, ücretsiz kullanım haklarını ve ödül miktarlarını (hoş geldin bonusu, alkış, günün sorusu) önceden bildirmeksizin güncelleme hakkını saklı tutar.</li>
+        </ul>
+        <div class="callout">
+          <strong>İade Uyarısı:</strong> Sahne mekanikleri gerçek zamanlı rekabete dayalıdır. Harcanan jetonlar anında ifa edilen dijital içerik kapsamındadır ve sahnenin el değiştirmesi, sürenin dolması veya kural ihlali nedeniyle içeriğin kaldırılması hâlinde iade edilmez.
+        </div>
+      </section>
+
+      <section id="topluluk">
+        <h2><span class="sec-num">4</span> Topluluk Kuralları ve Yasaklı İçerikler (Sıfır Tolerans)</h2>
+        <p>YourFace’te aşağıdaki nitelikteki fotoğraf, slogan veya profil bilgilerinin paylaşılması kesinlikle yasaktır:</p>
+        <ul>
+          <li>Çıplaklık, cinsel içerik, pornografi veya müstehcen görseller (NSFW),</li>
+          <li>Küfür, hakaret, nefret söylemi, ırkçılık, ayrımcılık, tehdit veya taciz içeren ifadeler,</li>
+          <li>Şiddet, yasa dışı faaliyetler, uyuşturucu, silah veya kendine zarar vermeyi teşvik eden içerikler,</li>
+          <li>Kişinin açık izni olmaksızın üçüncü şahıslara ait fotoğraflar veya çocuklara/reşit olmayanlara ait görseller,</li>
+          <li>Telif hakkı veya marka ihlali oluşturan görseller, izinsiz ticari reklam, dolandırıcılık, yasa dışı bahis veya spam bağlantıları.</li>
+        </ul>
+      </section>
+
+      <section id="moderasyon">
+        <h2><span class="sec-num">5</span> İçerik Moderasyonu, Şikayet ve Yaptırımlar</h2>
+        <ul>
+          <li>Yüklenen tüm fotoğraflar ve sloganlar otomatik yapay zeka filtreleri ve/veya insan moderatörler tarafından incelenebilir.</li>
+          <li>Kullanıcılar uygunsuz buldukları her içeriği uygulama içindeki <strong>"Şikayet Et"</strong> butonu aracılığıyla bildirebilir veya ilgili kullanıcıyı engelleyebilir. Şikayetler en geç 24 saat içinde değerlendirilir.</li>
+          <li>Topluluk kurallarını ihlal eden içerikler <strong>önceden uyarı veya bildirim yapılmaksızın</strong> derhal yayından kaldırılır; ilgili hesap geçici olarak askıya alınabilir veya <strong>doğrudan kalıcı olarak kapatılabilir</strong>. Bu durumlarda harcanmış olan veya hesapta bulunan tüm jetonlar için herhangi bir iade ya da hak talep edilemez.</li>
+        </ul>
+      </section>
+
+      <section id="fikri-mulkiyet">
+        <h2><span class="sec-num">6</span> Fikri Mülkiyet ve İçerik Lisansı</h2>
+        <p>Uygulamaya yüklediğiniz fotoğrafların ve sloganların mülkiyeti size aittir. Ancak bu içerikleri YourFace’e yükleyerek; bunları uygulama içinde (ana sayfa, sahneler, sıralama tablosu ve tanıtım materyalleri dahil) barındırmak, boyutlandırmak, görüntülemek ve yayınlamak için YourFace’e dünya çapında, telifsiz ve münhasır olmayan bir kullanım lisansı vermiş olursunuz.</p>
+        <p>Yüklediğiniz içeriklerin üçüncü kişilerin kişilik haklarını, telif haklarını veya yasal haklarını ihlal etmesinden doğabilecek tüm hukuki ve cezai sorumluluk münhasıran size aittir.</p>
+      </section>
+
+      <section id="sorumluluk">
+        <h2><span class="sec-num">7</span> Sorumluluğun Sınırlandırılması ve Mağaza Beyanı</h2>
+        <ul>
+          <li>Uygulama "olduğu gibi" ve "mevcut olduğu şekliyle" sunulur. İnternet kesintisi, sunucu bakımı, üçüncü taraf altyapı arızaları veya mücbir sebeplerden doğabilecek geçici erişim aksaklıklarından YourFace sorumlu tutulamaz.</li>
+          <li><strong>Apple ve Google Beyanı:</strong> İşbu Kullanım Koşulları yalnızca sizinle YourFace geliştiricisi arasındadır. Apple Inc. ve Google LLC bu uygulamanın, içeriğinin veya uygulama içindeki ödül/etkinlik mekanizmalarının sponsoru, tarafı veya sorumlusu değildir.</li>
+        </ul>
+      </section>
+
+      <section id="hukuk">
+        <h2><span class="sec-num">8</span> Değişiklikler ve Uygulanacak Hukuk</h2>
+        <p>YourFace bu Kullanım Koşullarını zaman zaman güncelleyebilir. Güncel koşullar uygulama içinde ve bu web sayfasında yayınlandığı tarihte yürürlüğe girer. Değişikliklerden sonra uygulamayı kullanmaya devam etmeniz güncel koşulları kabul ettiğiniz anlamına gelir.</p>
+        <p>İşbu sözleşmeden doğabilecek her türlü uyuşmazlıkta <strong>Türkiye Cumhuriyeti kanunları</strong> uygulanır ve <strong>İzmir</strong> Mahkemeleri ve İcra Daireleri yetkilidir.</p>
+        <p>Sorularınız veya hukuki bildirimleriniz için bize <a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a> adresinden ulaşabilirsiniz.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="gizlilik.html">Gizlilik Politikası</a>
+        <a href="kosullar.html">Kullanım Koşulları</a>
+        <a href="mailto:yourfacemobile@gmail.com">İletişim</a>
+      </div>
+      <p>&copy; 2026 YourFace — Umur Şahin. Tüm hakları saklıdır.</p>
+    </footer>
+  </div>
+</body>
+</html>
