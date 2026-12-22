@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourFace — Yasal Belgeler</title>
+  <meta name="description" content="YourFace mobil uygulaması Gizlilik Politikası ve Kullanım Koşulları." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --surface: #141421;
+      --surface-2: #1c1c2e;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      --gold-border: rgba(255, 215, 0, 0.38);
+      --text: #f3f4f8;
+      --text-secondary: #cfd4e4;
+      --muted: #9a9fb3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1b1b30 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 28, 46, 0.94) 0%, rgba(20, 20, 33, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin: 0 auto 16px;
+      display: block;
+      filter: drop-shadow(0 4px 14px rgba(255, 215, 0, 0.3));
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: block;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 215, 0, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="logo.png" alt="YourFace" class="logo" />
+    <h1>YourFace</h1>
+    <p>Yasal bilgilendirme ve kullanıcı sözleşmesi belgelerine aşağıdan ulaşabilirsiniz.</p>
+    <div class="links">
+      <a href="gizlilik.html" class="btn">Gizlilik Politikası ve KVKK</a>
+      <a href="kosullar.html" class="btn">Kullanım Koşulları ve Topluluk Kuralları</a>
+    </div>
+    <div class="footer">
+      İletişim: <a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a>
+    </div>
+  </main>
+</body>
+</html>
