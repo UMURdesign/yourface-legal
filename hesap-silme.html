@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourFace — Hesap ve Veri Silme Talebi</title>
+  <meta name="description" content="YourFace mobil uygulaması hesap ve kişisel veri silme talimatları." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --surface: #141421;
+      --surface-2: #1c1c2e;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      --gold-border: rgba(255, 215, 0, 0.38);
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.38);
+      --text: #f3f4f8;
+      --text-secondary: #cfd4e4;
+      --muted: #9a9fb3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1b1b30 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      padding: 28px 16px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(20, 20, 33, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.28));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(28, 28, 46, 0.92) 0%, rgba(20, 20, 33, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 30px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(23px, 4vw, 30px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    section + section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ol, ul {
+      margin: 10px 0 12px 22px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    strong { color: #ffffff; font-weight: 700; }
+    a { color: var(--gold); }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ffd700 0%, #d4a600 100%);
+      color: #0b0b12;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(255, 215, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .callout-danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      color: #fecaca;
+    }
+
+    .callout-danger strong {
+      color: #f87171;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 54px; }
+      .hero, .content-card { padding: 22px 18px; }
+      .top-nav { padding: 12px 14px; }
+      .nav-links { width: 100%; }
+      .nav-link { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav" aria-label="Yasal Sayfalar">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="YourFace" class="brand-logo" />
+        <span>YourFace</span>
+      </a>
+      <div class="nav-links">
+        <a href="gizlilik.html" class="nav-link">Gizlilik Politikası</a>
+        <a href="kosullar.html" class="nav-link">Kullanım Koşulları</a>
+        <a href="hesap-silme.html" class="nav-link active">Hesap Silme</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Hesap &amp; Veri Yönetimi</span>
+      <h1>YourFace Hesap ve Veri Silme</h1>
+      <p class="lead">
+        <strong>YourFace</strong> (Geliştirici: <strong>Umur Şahin</strong>) hesabınızı ve hesabınızla ilişkili kişisel verilerinizi istediğiniz zaman uygulama içinden anında veya aşağıdan e-posta ile talep oluşturarak kalıcı olarak silebilirsiniz.
+      </p>
+    </header>
+
+    <main class="content-card">
+      <section>
+        <h2><span class="sec-num">1</span> Uygulama İçinden Anında Hesap Silme</h2>
+        <p>YourFace uygulaması cihazınızda yüklüyse hesabınızı saniyeler içinde doğrudan silebilirsiniz:</p>
+        <ol>
+          <li><strong>YourFace</strong> uygulamasını açın ve hesabınıza giriş yapın.</li>
+          <li>Alt menüden <strong>Profil</strong> sekmesine dokunun.</li>
+          <li>Sayfanın en altına inin ve <strong>"Hesabımı Kalıcı Olarak Sil"</strong> seçeneğine dokunun.</li>
+          <li>Açılan onay penceresinde işlemi onaylayın; hesabınız ve verileriniz derhal silinir.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span class="sec-num">2</span> Web / E-posta Üzerinden Silme Talebi</h2>
+        <p>Uygulamayı cihazınızdan kaldırdıysanız veya hesabınıza erişemiyorsanız, YourFace hesabınıza kayıtlı e-posta adresinizden aşağıdaki bağlantı aracılığıyla silme talebi gönderebilirsiniz:</p>
+        <p>
+          <a class="cta-btn" href="mailto:yourfacemobile@gmail.com?subject=YourFace%20Hesap%20Silme%20Talebi&amp;body=Merhaba%2C%0A%0AYourFace%20hesab%C4%B1m%C4%B1n%20ve%20ili%C5%9Fkili%20t%C3%BCm%20ki%C5%9Fisel%20verilerimin%20kal%C4%B1c%C4%B1%20olarak%20silinmesini%20talep%20ediyorum.%0A%0AHesaba%20kay%C4%B1tl%C4%B1%20e-posta%20adresim%3A%20%0AG%C3%B6r%C3%BCnen%20ad%C4%B1m%3A%20">
+            E-posta ile Hesap Silme Talebi Gönder
+          </a>
+        </p>
+        <p style="margin-top: 12px;">
+          Alternatif olarak doğrudan <a href="mailto:yourfacemobile@gmail.com">yourfacemobile@gmail.com</a> adresine <strong>"YourFace Hesap Silme Talebi"</strong> konu başlığıyla kayıtlı e-posta adresinizi belirterek yazabilirsiniz. Kimlik doğrulamasının ardından talebiniz <strong>en geç 30 gün içinde</strong> (genellikle 48 saat içinde) sonuçlandırılır ve tarafınıza bilgi verilir.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="sec-num">3</span> Hangi Veriler Silinir, Hangileri Saklanır?</h2>
+        <ul>
+          <li><strong>Kalıcı Olarak Silinen Veriler:</strong> Kimlik ve hesap bilgileriniz (ad, soyad, e-posta, kullanıcı kimliği), yüklediğiniz profil ve sahne fotoğrafları, slogan metinleriniz, Instagram kullanıcı adı bağlantınız, bildirim belirteçleri (FCM token), alkış ve etkileşim tercihleriniz kalıcı olarak silinir.</li>
+          <li><strong>Yasal Zorunluluk Kapsamında Saklanan Veriler:</strong> Apple App Store veya Google Play üzerinden gerçekleştirilmiş uygulama içi satın almalara ilişkin anonimleştirilmiş/finansal işlem makbuzu kayıtları yalnızca vergi ve finans mevzuatının zorunlu kıldığı süre boyunca muhafaza edilir; bunun dışında hiçbir kişisel veriniz tutulmaz.</li>
+        </ul>
+        <div class="callout-danger">
+          <strong>Dikkat:</strong> Hesap silme işlemi geri alınamaz. Hesabınız silindiğinde mevcut jeton bakiyeniz, aktif sahne haklarınız ve sıralama geçmişiniz kalıcı olarak kaldırılır ve iade edilmez.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="gizlilik.html">Gizlilik Politikası</a>
+        <a href="kosullar.html">Kullanım Koşulları</a>
+        <a href="hesap-silme.html">Hesap Silme</a>
+        <a href="mailto:yourfacemobile@gmail.com">İletişim</a>
+      </div>
+      <p>&copy; 2026 YourFace — Umur Şahin. Tüm hakları saklıdır.</p>
+    </footer>
+  </div>
+</body>
+</html>
