@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourFace — Çocuk Güvenliği Standartları (CSAE)</title>
+  <meta name="description" content="YourFace - Sosyal Vitrin mobil uygulaması Çocuk Güvenliği Standartları ve Çocuğun Cinsel İstismarı ve Sömürüsüne (CSAE/CSAM) Karşı Sıfır Tolerans Politikası." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --surface: #141421;
+      --surface-2: #1c1c2e;
+      --border: rgba(255, 255, 255, 0.10);
+      --gold: #ffd700;
+      --gold-soft: rgba(255, 215, 0, 0.12);
+      --gold-border: rgba(255, 215, 0, 0.38);
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.38);
+      --text: #f3f4f8;
+      --text-secondary: #cfd4e4;
+      --muted: #9a9fb3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #1b1b30 0%, var(--bg) 55%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      padding: 28px 16px 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(20, 20, 33, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.28));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(28, 28, 46, 0.92) 0%, rgba(20, 20, 33, 0.96) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 30px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(23px, 4vw, 30px);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .meta {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    section + section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    .alert-box {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+
+    .contact-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="YourFace" class="brand-logo" />
+        <span>YourFace</span>
+      </a>
+      <div class="nav-links">
+        <a href="gizlilik.html" class="nav-link">Gizlilik</a>
+        <a href="kosullar.html" class="nav-link">Koşullar</a>
+        <a href="hesap-silme.html" class="nav-link">Hesap Silme</a>
+        <a href="cocuk-guvenligi.html" class="nav-link active">Çocuk Güvenliği</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">CSAE / CSAM Sıfır Tolerans Politikası</div>
+      <h1>YourFace — Çocuk Güvenliği Standartları</h1>
+      <p class="lead">
+        <strong>YourFace - Sosyal Vitrin</strong> (<code>com.yourface.app</code>), çocuğun cinsel istismarı ve sömürüsüne (CSAE) ile çocukların cinsel istismarı nitelikli materyallere (CSAM) karşı mutlak <strong>sıfır tolerans</strong> politikası uygular.
+      </p>
+      <div class="meta">Son Güncelleme: 24 Aralık 2026</div>
+    </header>
+
+    <main class="content-card">
+      <section>
+        <h2>1. 18+ Yaş Sınırı ve Katılım Kuralı</h2>
+        <p>
+          YourFace - Sosyal Vitrin yalnızca <strong>18 yaş ve üzeri</strong> yetişkin kullanıcılar için tasarlanmıştır. 18 yaşın altındaki bireylerin hesap oluşturması, fotoğraf yüklemesi veya platformu kullanması kesinlikle yasaktır.
+        </p>
+        <p>
+          Reşit olmayan bir kişiye ait olduğu tespit edilen veya şüphelenilen tüm hesaplar ve içerikler derhal askıya alınır ve kalıcı olarak kaldırılır.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. CSAE ve CSAM İçeriklerine Karşı Sıfır Tolerans</h2>
+        <p>Platform üzerinde aşağıdakilerin tamamı kesin olarak yasaktır:</p>
+        <ul>
+          <li>Çocukların cinsel istismarı veya sömürüsünü (CSAE) içeren, teşvik eden, kolaylaştıran veya normalleştiren her türlü görsel, metin, bağlantı veya davranış.</li>
+          <li>Çocukların cinsel istismarı nitelikli materyallerin (CSAM) yüklenmesi, paylaşılması, talep edilmesi veya dağıtılması.</li>
+          <li>Reşit olmayan kişilere yönelik yönlendirme, istismar girişimi (grooming) veya uygunsuz her türlü etkileşim.</li>
+        </ul>
+        <div class="alert-box">
+          Bu kuralları ihlal eden hesaplar herhangi bir uyarı yapılmaksızın <strong>kalıcı olarak yasaklanır</strong> ve ilgili kayıtlar derhal yetkili makamlara iletilir.
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Önleyici Moderasyon ve Güvenlik Mekanizmaları</h2>
+        <ul>
+          <li><strong>Otomatik İçerik Denetimi:</strong> Yüklenen tüm profil ve sahne fotoğrafları ile kullanıcı metinleri yayınlanmadan önce otomatik yapay zeka güvenlik ve içerik moderasyonu taramasından geçer; uygunsuz görseller engellenir.</li>
+          <li><strong>Özel Mesajlaşma Yoktur:</strong> YourFace içinde kullanıcılar arası özel sohbet/mesajlaşma (DM) bulunmaz; bu sayede zararlı birebir temas riski mimari olarak ortadan kaldırılmıştır.</li>
+          <li><strong>Uygulama İçi Şikayet ve Engelleme:</strong> Tüm kullanıcılar herhangi bir profili, sahne fotoğrafını veya kullanıcı adını doğrudan uygulama içindeki <strong>Şikayet Et / Bildir</strong> ve <strong>Engelle</strong> araçlarıyla anında bildirebilir.</li>
+          <li><strong>Hızlı Müdahale:</strong> Çocuk güvenliği veya istismar şüphesi taşıyan bildirimler en yüksek öncelikle incelenir, içerik derhal yayından kaldırılır ve hesap kalıcı olarak kapatılır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Yasal Uyum ve Yetkili Makamlara Bildirim</h2>
+        <p>
+          YourFace, çocukların korunmasına ilişkin tüm yerel, ulusal ve uluslararası yasalara eksiksiz uyar. Platformda CSAM veya CSAE niteliğinde bir içerik ya da faaliyet tespit edilmesi halinde:
+        </p>
+        <ul>
+          <li>İlgili içerik anında silinir ve kullanıcı hesabı kalıcı olarak yasaklanır.</li>
+          <li>Yasal yükümlülükler kapsamında gerekli dijital kayıtlar muhafaza edilir.</li>
+          <li>Durum gecikmeksizin ilgili ulusal kolluk kuvvetlerine, Bilgi Teknolojileri ve İletişim Kurumu'na (BTK) ve uluslararası çocuk koruma kuruluşlarına (ör. NCMEC) raporlanır.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Çocuk Güvenliği İletişim Noktası</h2>
+        <p>
+          Çocuk güvenliği standartlarımız, CSAE/CSAM önleme uygulamalarımız veya acil bir güvenlik bildirimi için aşağıdaki yetkili iletişim adreslerinden doğrudan bizimle iletişime geçebilirsiniz:
+        </p>
+        <div class="contact-box">
+          <p><strong>Çocuk Güvenliği Yetkilisi (Geliştirici):</strong> <a href="mailto:umurdesign@gmail.com">umurdesign@gmail.com</a></p>
+          <p><strong>Destek ve Güvenlik Bildirimleri:</strong> <a href="mailto:yourfacedestek@gmail.com">yourfacedestek@gmail.com</a></p>
+        </div>
+      </section>
+
+      <section lang="en">
+        <h2>6. Child Safety Standards (English Summary)</h2>
+        <p>
+          <strong>YourFace - Sosyal Vitrin</strong> (<code>com.yourface.app</code>) strictly prohibits Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM).
+        </p>
+        <ul>
+          <li><strong>18+ Only:</strong> The app is exclusively intended for adults aged 18 and older. Accounts or content involving minors are immediately removed.</li>
+          <li><strong>Zero Tolerance &amp; Automated Moderation:</strong> All uploaded profile/stage images and text undergo automated AI safety screening prior to publication. There is no private direct messaging (DM) feature in the app.</li>
+          <li><strong>In-App Reporting &amp; Blocking:</strong> Users can report any profile, image, or safety concern directly inside the app and block users immediately.</li>
+          <li><strong>Enforcement &amp; Legal Reporting:</strong> Confirmed CSAE/CSAM violations result in immediate content removal, permanent account termination, preservation of evidence, and mandatory reporting to relevant national law enforcement authorities and child protection organizations (including NCMEC where applicable).</li>
+          <li><strong>Child Safety Point of Contact:</strong> <a href="mailto:umurdesign@gmail.com">umurdesign@gmail.com</a> / <a href="mailto:yourfacedestek@gmail.com">yourfacedestek@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2026 YourFace · Tüm hakları saklıdır.
+    </footer>
+  </div>
+</body>
+</html>
